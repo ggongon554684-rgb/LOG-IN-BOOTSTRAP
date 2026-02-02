@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Login - Welcome Back</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <!-- place navbar here -->
+    </header>
+    <main>
+      <div class="container-fluid">
+        <div class="login-container">
+          <div
+            class="row g-0 login-card mx-auto"
+            style="max-width: 1200px; width: 95%"
+          >
+            <!-- LEFT SIDE - 3 Ghost Characters -->
+            <div class="col-lg-7 col-12 design-space">
+              <div class="character large cat" id="cat-large">
+                <div class="cat-wrapper">
+                  <img
+                    src="cat.png"
+                    class="cat-image"
+                    alt="Cat"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                  />
+
+                  <!-- Eye overlay -->
+                  <div class="eyes-overlay">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT SIDE - Login Form -->
+            <div class="col-lg-5 col-12 login-form-section">
+              <div>
+                <h2 class="mb-2 fw-bold" style="color: #1f2937">
+                  Welcome back!
+                </h2>
+                <p class="mb-4" style="color: #6b7280">
+                  Please login to your account.
+                </p>
+                <form class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label
+                      for="email"
+                      class="form-label fw-semibold"
+                      style="color: #374151"
+                      >Email address</label
+                    >
+                    <div class="input-icon">
+                      <i class="bi bi-envelope"></i>
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        placeholder="youremail@example.com"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label
+                      for="password"
+                      class="form-label fw-semibold"
+                      style="color: #374151"
+                      >Password</label
+                    >
+                    <div class="input-icon">
+                      <i class="bi bi-lock"></i>
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-4"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="rememberMe"
+                      />
+                      <label
+                        class="form-check-label"
+                        for="rememberMe"
+                        style="color: #374151"
+                      >
+                        Remember me
+                      </label>
+                    </div>
+                    <a
+                      href="#"
+                      class="text-decoration-none"
+                      style="color: #3b82f6"
+                      >Forgot password?</a
+                    >
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 mt-4">
+                    Login
+                  </button>
+
+                  <div class="text-center mb-3 mt-3">
+                    <span class="text-muted small">or continue with</span>
+                  </div>
+
+                  <div class="d-flex gap-2 mb-4">
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary w-100"
+                    >
+                      <i class="bi bi-google me-2"></i> Google
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary w-100"
+                    >
+                      <i class="bi bi-github me-2"></i> GitHub
+                    </button>
+                  </div>
+
+                  <div class="text-center">
+                    <p class="text-muted small">
+                      Don't have an account?
+                      <a href="register.html" class="fw-semibold">Sign up</a>
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <!-- place footer here -->
+    </footer>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      let isPasswordFocused = false;
+
+      // Mouse movement tracking
+      document.addEventListener("mousemove", (e) => {
+        if (isPasswordFocused) return; // Don't follow mouse when password is focused
+
+        document.querySelectorAll(".eye").forEach((eye) => {
+          const pupil = eye.querySelector(".pupil");
+          const rect = eye.getBoundingClientRect();
+
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+          const max = rect.width * 0.3;
+
+          pupil.style.transform = `translate(${Math.cos(angle) * max}px, ${Math.sin(angle) * max}px)`;
+        });
+      });
+
+      // Password field focus - look left
+      const passwordField = document.getElementById("password");
+
+      passwordField.addEventListener("focus", () => {
+        isPasswordFocused = true;
+        document.querySelectorAll(".pupil").forEach((pupil) => {
+          const eye = pupil.closest(".eye");
+          const rect = eye.getBoundingClientRect();
+          const max = rect.width * 0.3;
+
+          // Look left (negative X direction)
+          pupil.style.transform = `translate(${-max}px, 0px)`;
+        });
+      });
+
+      // Password field blur - resume mouse tracking
+      passwordField.addEventListener("blur", () => {
+        isPasswordFocused = false;
+      });
+    </script>
+  </body>
+</html>

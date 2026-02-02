@@ -1,0 +1,155 @@
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  font-family: "Arial", sans-serif;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.login-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.design-space {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 40px;
+  color: #667eea;
+  flex-direction: row;
+  gap: 20px;
+  position: relative;
+}
+
+.login-form-section {
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-control {
+  border: 2px solid #e1e8ed;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  color: white;
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon i {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.input-icon .form-control {
+  padding-left: 40px;
+}
+
+a {
+  color: #667eea;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #764ba2;
+}
+
+/* ===================================
+         CAT CHARACTER STYLES
+   =================================== */
+
+.cat-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Image MUST NOT CROP */
+.cat-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Eye overlay aligned to cat's actual eye position */
+.eyes-overlay {
+  position: absolute;
+  top: 53%; /* ⬆️ MOVE UP/DOWN: Increase to move down, decrease to move up */
+  left: 74%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 20%; /* ↔️ EYE SPACING: Increase to spread apart, decrease to bring together */
+  width: 50%; /* 📏 OVERALL SIZE: Increase to make eyes bigger/wider apart */
+  pointer-events: none;
+}
+
+/* Each eye container */
+.eye {
+  width: 70px; /* 👁️ EYE SIZE: Adjust this to match the white circles on the cat */
+  height: 70px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Pupil that follows cursor */
+.pupil {
+  width: 50px; /* 🔵 PUPIL SIZE: Make bigger/smaller (should be ~40% of eye size) */
+  height: 50px;
+  background: #000;
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.1s ease;
+}
+
+.eye:nth-child(2) {
+  position: relative;
+  top: -19px; /* ⬆️ ADJUST THIS: Negative = move UP, Positive = move DOWN */
+}
